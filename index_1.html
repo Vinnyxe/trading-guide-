@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trading Study Guide</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#161920; --panel2:#1c2029; --border:#2a2f3a;
+    --text:#e7e9ee; --muted:#9aa3b2; --accent:#4f8cff; --accent2:#33c37f;
+    --warn:#e5a63c; --danger:#e5586c; --code:#232838;
+    --maxw: 880px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.6;
+  }
+  a{color:var(--accent); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .layout{display:flex; min-height:100vh;}
+  nav.toc{
+    width:270px; flex:0 0 270px; background:var(--panel); border-right:1px solid var(--border);
+    padding:28px 20px; position:sticky; top:0; height:100vh; overflow-y:auto;
+  }
+  nav.toc h1{font-size:16px; letter-spacing:.02em; color:var(--text); margin:0 0 4px;}
+  nav.toc .sub{font-size:12px; color:var(--muted); margin-bottom:22px;}
+  nav.toc ol{list-style:none; margin:0; padding:0; counter-reset:sec;}
+  nav.toc li{counter-increment:sec; margin-bottom:2px;}
+  nav.toc a{
+    display:block; padding:7px 10px; border-radius:6px; font-size:13.5px; color:var(--muted);
+  }
+  nav.toc a:before{content: counter(sec) ". "; color:var(--accent); font-variant-numeric:tabular-nums;}
+  nav.toc a:hover{background:var(--panel2); color:var(--text); text-decoration:none;}
+  main{flex:1; padding:48px 56px 120px; max-width:calc(var(--maxw) + 56px);}
+  .hero{margin-bottom:40px;}
+  .hero h1{font-size:34px; margin:0 0 10px;}
+  .hero p{color:var(--muted); font-size:15.5px; max-width:var(--maxw);}
+  section{max-width:var(--maxw); margin-bottom:56px; scroll-margin-top:24px;}
+  section h2{
+    font-size:24px; margin:0 0 6px; padding-bottom:10px; border-bottom:1px solid var(--border);
+  }
+  section .kicker{color:var(--accent); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px;}
+  section h3{font-size:17px; margin:28px 0 8px;}
+  section h4{font-size:14.5px; margin:18px 0 6px; color:var(--text);}
+  p{margin:0 0 12px;}
+  ul,ol{margin:0 0 14px; padding-left:22px;}
+  li{margin-bottom:6px;}
+  .source{font-size:11.5px; color:var(--muted); font-style:italic;}
+  .card{
+    background:var(--panel); border:1px solid var(--border); border-radius:10px;
+    padding:16px 20px; margin:16px 0;
+  }
+  .card.accent{border-left:3px solid var(--accent);}
+  .card.green{border-left:3px solid var(--accent2);}
+  .card.warn{border-left:3px solid var(--warn);}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  @media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr;}}
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px;}
+  th,td{text-align:left; padding:9px 10px; border-bottom:1px solid var(--border);}
+  th{color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em;}
+  code{background:var(--code); padding:1px 6px; border-radius:4px; font-size:12.5px;}
+  .tag{
+    display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px;
+    text-transform:uppercase; letter-spacing:.03em; margin-right:6px;
+  }
+  .tag.bull{background:rgba(51,195,127,.15); color:var(--accent2);}
+  .tag.bear{background:rgba(229,88,108,.15); color:var(--danger);}
+  .tag.neutral{background:rgba(154,163,178,.15); color:var(--muted);}
+  .checklist{list-style:none; padding-left:0;}
+  .checklist li{
+    padding-left:30px; position:relative;
+  }
+  .checklist li:before{
+    content:"□"; position:absolute; left:0; top:0; color:var(--accent); font-size:16px;
+  }
+  .glossary dt{font-weight:700; margin-top:12px; color:var(--text);}
+  .glossary dd{margin:2px 0 0; color:var(--muted);}
+  .back-top{font-size:12px; color:var(--muted);}
+  hr.soft{border:none; border-top:1px solid var(--border); margin:20px 0;}
+  .pill-row{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0;}
+  .pill{background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-size:13px;}
+  footer{max-width:var(--maxw); color:var(--muted); font-size:12.5px; padding-top:20px; border-top:1px solid var(--border);}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc">
+    <h1>Trading Study Guide</h1>
+    <div class="sub">A consolidated reference</div>
+    <ol>
+      <li><a href="#overview">How to Use This Guide</a></li>
+      <li><a href="#candlesticks">Reading Candlesticks</a></li>
+      <li><a href="#structure">Market Structure & Price Action</a></li>
+      <li><a href="#sr">Support & Resistance</a></li>
+      <li><a href="#indicators">EMAs, Volume & VRVP</a></li>
+      <li><a href="#profile">Auction Theory & Market Profile</a></li>
+      <li><a href="#watchlist">Sector Watchlist</a></li>
+      <li><a href="#breakouts">The Breakout Checklist</a></li>
+      <li><a href="#psych1">Psychology I — Trading in the Zone</a></li>
+      <li><a href="#psych2">Psychology II — The Mental Game</a></li>
+      <li><a href="#glossary">Glossary</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+  <main>
+    <div class="hero">
+      <h1>Trading Study Guide</h1>
+      <p>This guide pulls together your Discord notes and seven reference PDFs into one place: how to read a chart (candlesticks, structure, support/resistance, volume), a professional framework for reading order flow (Market Profile), a practical watchlist/breakout process, and the psychology work that determines whether you actually follow any of it. Skim top to bottom once, then use it as a lookup reference.</p>
+    </div>
+
+    <section id="overview">
+      <div class="kicker">Section 1</div>
+      <h2>How to Use This Guide</h2>
+      <p>Trading skill breaks into three layers, and this guide is organized in that order:</p>
+      <div class="grid3">
+        <div class="card accent">
+          <h4>1. Reading the chart</h4>
+          <p style="margin:0; font-size:13.5px;">Candlesticks, market structure, support/resistance, volume — the raw vocabulary of price.</p>
+        </div>
+        <div class="card accent">
+          <h4>2. A repeatable process</h4>
+          <p style="margin:0; font-size:13.5px;">Market Profile for context, a sector watchlist to find opportunity, and a breakout checklist to filter entries.</p>
+        </div>
+        <div class="card accent">
+          <h4>3. Psychology & discipline</h4>
+          <p style="margin:0; font-size:13.5px;">Why most traders fail isn't analysis — it's mindset. This is the section most traders skip and shouldn't.</p>
+        </div>
+      </div>
+      <p>Every section names its source so you can go back to the original book or PDF for more depth.</p>
+    </section>
+
+    <section id="candlesticks">
+      <div class="kicker">Section 2</div>
+      <h2>Reading Candlesticks</h2>
+      <p class="source">Sources: Discord notes; <em>Candlesticks — The Basics</em></p>
+
+      <h3>Anatomy</h3>
+      <p>Each candle shows the open, high, low, and close for a period — and the same shapes repeat fractally across every timeframe (1-minute to monthly). The body is the range between open and close; the wicks (shadows) show the high/low beyond the body.</p>
+      <ul>
+        <li><span class="tag bull">Green / white</span> close above open — buyers won the period.</li>
+        <li><span class="tag bear">Red / dark</span> close below open — sellers won the period.</li>
+        <li><strong>Marubozu:</strong> no shadows at all — one side was in full control the entire period. A white marubozu opens at the low and closes at the high; a red one is the reverse.</li>
+        <li><strong>Spinning top:</strong> small body, shadows on both sides — indecision/stalemate, especially meaningful on light volume.</li>
+        <li>Candlesticks show the <em>intensity</em> of a move better than a line chart (close only) or bar chart (range + close) — that's the whole edge of reading them.</li>
+      </ul>
+      <p>Strong trends tend to show larger bodies with small wicks. Choppy, indecisive markets show small bodies and large wicks.</p>
+
+      <h3>Single-candle signals</h3>
+      <table>
+        <tr><th>Pattern</th><th>Shape</th><th>Context / meaning</th></tr>
+        <tr><td><strong>Doji</strong></td><td>Open ≈ close</td><td>Stalemate/exhaustion of the prevailing trend; more powerful on heavy volume. <em>Long-legged doji</em> (very long shadows both sides) is the most powerful variant. <em>Gravestone doji</em> (long upper shadow, open=close=low) is bearish at the top of an uptrend.</td></tr>
+        <tr><td><strong>Hammer</strong></td><td>Small body, little/no upper shadow, lower shadow ≥2x body</td><td>After a downtrend → bullish reversal (buyers fought off the decline). Needs confirmation.</td></tr>
+        <tr><td><strong>Hanging Man</strong></td><td>Same shape as hammer</td><td>After an uptrend → bearish warning (buying strength waning). Same shape, opposite context.</td></tr>
+        <tr><td><strong>Inverted Hammer</strong></td><td>Small body near the low, long upper shadow</td><td>After a downtrend → bullish reversal warning.</td></tr>
+        <tr><td><strong>Shooting Star</strong></td><td>Small body near the high, long lower... (mirror of hammer)</td><td>After an uptrend → bearish reversal warning; rejection of higher prices.</td></tr>
+      </table>
+      <p class="source">Same candle shape means different things depending on where it sits in the trend — a hammer and a hanging man are literally identical shapes.</p>
+
+      <h3>Two-candle reversals</h3>
+      <ul>
+        <li><strong>Engulfing (bullish/bearish):</strong> 2nd candle's body fully covers the 1st candle's body and closes the opposite color. Strong signal, more powerful on high volume — but the move may already be partly played out, so consider waiting for a pullback (1/3–1/2 retracement) before entering.</li>
+        <li><strong>Dark-Cloud Cover (bearish):</strong> in an uptrend, a white candle followed by one that opens above the prior high and closes &gt;50% into the prior body. Natural stop: above the high of the 2nd candle.</li>
+        <li><strong>Piercing Pattern (bullish):</strong> the inverse — opens below the prior low, closes above the midpoint of the prior dark body. Natural stop: below the low of the 2nd candle.</li>
+        <li><strong>Harami ("pregnant"):</strong> a long candle followed by a small one fully contained in its body. Weaker signal than hammer/engulfing — signals momentum fading rather than a hard reversal. A <strong>Harami Cross</strong> (baby = doji) is a stronger version.</li>
+      </ul>
+
+      <h3>Three-candle reversals — "Stars"</h3>
+      <ul>
+        <li><strong>Morning Star (bullish) / Evening Star (bearish):</strong> trend candle → small "star" candle gapping away → 3rd candle closing deep into the first candle's body, confirming the reversal.</li>
+        <li><strong>Doji Star:</strong> the star candle is a doji — a stronger version since a doji represents maximum indecision.</li>
+        <li><strong>Island Reversal (Shooting Star, 3-candle version):</strong> gaps on both sides of the middle candle — considered the most powerful star variant; marks strong resistance (bearish) or support (bullish).</li>
+      </ul>
+
+      <h3>Continuation patterns</h3>
+      <ul>
+        <li><strong>Windows / gaps:</strong> a gap in the trend direction signals strength/continuation. If the gap later closes <em>and</em> selling follows, treat the trend as negated.</li>
+        <li><strong>Rising/Falling Three Methods:</strong> a long trend candle, several small candles staying inside its range, then another long trend candle closing beyond the first — continuation confirmed.</li>
+        <li><strong>Three Advancing White Soldiers:</strong> three candles with successively higher closes, each opening inside the prior body and closing near its own high — a strong, well-formed advance. Watch for an <em>Advance Block/Stalled</em> variant where the 3rd candle shows waning momentum.</li>
+      </ul>
+
+      <div class="card warn">
+        <h4 style="margin-top:0;">Don't trade candlesticks in isolation</h4>
+        <p style="margin:0;">A reversal signal is a warning, not a guarantee — the market can invalidate it, so always have a predefined stop. Candlesticks work best combined with trendlines, moving averages, and volume. Countertrend trades (fading a strong trend) are inherently harder than trading with it.</p>
+      </div>
+    </section>
+
+    <section id="structure">
+      <div class="kicker">Section 3</div>
+      <h2>Market Structure & Price Action</h2>
+      <p class="source">Source: <em>The Ultimate Guide to Price Action Trading</em> (Rayner Teo); Discord chart-pattern notes</p>
+      <p>Price action trading uses just the OHLC price history to make decisions — no indicators, no fundamentals. The goal is reading what the market <em>is doing</em>, not what it "should" do.</p>
+
+      <h3>The four-stage market cycle</h3>
+      <p>Assessed on the daily chart using price relative to the 200-day moving average:</p>
+      <div class="grid2">
+        <div class="card"><h4 style="margin-top:0;">Accumulation</h4><p style="margin:0; font-size:13.5px;">After a 5+ month decline. Range-bound; 200 MA flattening; price whips around it. No trade bias yet.</p></div>
+        <div class="card"><h4 style="margin-top:0;"><span class="tag bull">Advancing</span></h4><p style="margin:0; font-size:13.5px;">Higher highs/higher lows; price above a rising 200 MA. Buyer-only bias — buy breakouts or pullbacks.</p></div>
+        <div class="card"><h4 style="margin-top:0;">Distribution</h4><p style="margin:0; font-size:13.5px;">After a 5+ month advance. Range-bound in equilibrium until support breaks.</p></div>
+        <div class="card"><h4 style="margin-top:0;"><span class="tag bear">Declining</span></h4><p style="margin:0; font-size:13.5px;">Lower highs/lower lows; price below a falling 200 MA. Seller-only bias — short breakdowns or sell pullbacks.</p></div>
+      </div>
+
+      <h3>Trending vs. retracement legs</h3>
+      <p>In a healthy trend, the trending leg has large bodies and the retracement leg has small bodies. When a trend is weakening, that relationship flips — the retracement candles get larger (opposition stepping in) while the trending candles shrink. That divergence is an early exhaustion signal, before structure actually breaks.</p>
+
+      <h3>Reading any candle without memorizing patterns (the "cheat sheet")</h3>
+      <ol>
+        <li><strong>Where did it close in its range?</strong> Close near the highs = buyers in control (even on a red candle); close near the lows = sellers in control (even on a green candle).</li>
+        <li><strong>How big is it vs. recent candles?</strong> 2x+ the size of prior candles = real conviction behind the move. Similar size = no real strength.</li>
+      </ol>
+
+      <h3>The M.A.E. framework for entries</h3>
+      <div class="card accent">
+        <ol style="margin:0;">
+          <li><strong>Market structure</strong> — what to do. Uptrend → buy only. Downtrend → sell only. Range → both.</li>
+          <li><strong>Area of value</strong> — where to enter. Support/resistance, a respected moving average, a trendline.</li>
+          <li><strong>Entry trigger</strong> — when to enter. Wait for a reversal candle (hammer, shooting star, engulfing) at the area of value to confirm.</li>
+        </ol>
+      </div>
+      <p class="source">Note: the source material doesn't give explicit stop-loss/target/position-sizing rules — pair this framework with your own risk management.</p>
+
+      <h3>Chart patterns (Discord reference)</h3>
+      <p>Your notes point to a dedicated video on chart-pattern basics — worth a full watch: <a href="https://www.youtube.com/watch?v=p8fHt-6WM4s" target="_blank">The Ultimate Chart Pattern Guide (TrendSpider)</a>, and on reading structure specifically: <a href="https://www.youtube.com/watch?v=cTH5eGHEbMU" target="_blank">Price Action Trading with Market Structure (TrendSpider)</a>.</p>
+    </section>
+
+    <section id="sr">
+      <div class="kicker">Section 4</div>
+      <h2>Support & Resistance</h2>
+      <p class="source">Source: <em>The Ultimate Guide to Price Action Trading</em></p>
+      <ul>
+        <li><strong>Support</strong> — a horizontal area where buyers are expected to step in and push price up.</li>
+        <li><strong>Resistance</strong> — a horizontal area where sellers are expected to step in and push price down.</li>
+        <li><strong>Role reversal:</strong> broken support becomes resistance, and vice versa. Traders who bought at old support and are underwater get a chance to exit near breakeven when price returns — that selling reinforces the flip, and traders who missed the breakdown short into it too.</li>
+      </ul>
+      <h3>Drawing rules</h3>
+      <ul>
+        <li>Zoom out to at least 200 bars before marking anything.</li>
+        <li>Mark only the obvious levels — if you have to squint or second-guess it, it isn't important.</li>
+        <li>Adjust levels to maximize the number of "touches" (wicks or bodies both count).</li>
+      </ul>
+      <h3>Dynamic S&R</h3>
+      <p>Classic horizontal S&R works best in ranging/weak-trend markets. In strong trends, use moving-moving reference levels instead: the <strong>20-period MA</strong> as dynamic S&R in strong trends, the <strong>50-period MA</strong> in healthier/steadier trends, plus trendlines and trend channels.</p>
+    </section>
+
+    <section id="indicators">
+      <div class="kicker">Section 5</div>
+      <h2>EMAs, Volume & VRVP</h2>
+      <p class="source">Source: Discord notes</p>
+
+      <h3>EMAs — 8 / 21 / 50</h3>
+      <p>EMA = Exponential Moving Average, weighted toward recent price so it reacts faster than a simple average.</p>
+      <div class="grid3">
+        <div class="card"><h4 style="margin-top:0;">8 EMA</h4><p style="margin:0; font-size:13.5px;">Your momentum line. In strong moves, price rides it and bounces off it on pullbacks.</p></div>
+        <div class="card"><h4 style="margin-top:0;">21 EMA</h4><p style="margin:0; font-size:13.5px;">Your trend support/resistance. In a healthy trend, pullbacks respect it before continuing.</p></div>
+        <div class="card"><h4 style="margin-top:0;">50 EMA</h4><p style="margin:0; font-size:13.5px;">Your bigger-picture trend line. Losing it and failing to reclaim it often signals the trend is weakening or changing.</p></div>
+      </div>
+      <p><strong>Pullback entry idea:</strong> in an uptrend, wait for a pullback into the 8 or 21 EMA, look for buyers stepping in, and use the next EMA below as your risk line. In a downtrend, rallies into the 8 or 21 that get sold offer shorts, with the next EMA above as the risk line.</p>
+
+      <h3>Volume</h3>
+      <p>Volume shows activity, liquidity, and whether a move has real conviction behind it.</p>
+      <ul>
+        <li><strong>Buying vs. selling pressure:</strong> more green volume = stronger buying; more red volume = stronger selling.</li>
+        <li><strong>Market strength:</strong> an uptrend on rising volume is healthy; a rally on weak volume is easier to fade.</li>
+        <li><strong>Trend strength:</strong> falling price + rising volume = strong, likely-to-continue selling pressure.</li>
+        <li><strong>Reversal warning:</strong> new highs or lows on decreasing volume can mean the move is running out of fuel.</li>
+        <li><strong>Breakouts:</strong> the best breakouts come with volume above the 20-day average; low-volume breakouts fail more often.</li>
+      </ul>
+
+      <h3>VRVP (Volume Profile Visible Range)</h3>
+      <p>Instead of volume-by-time, VRVP builds a histogram of volume-by-price across the visible chart range.</p>
+      <ul>
+        <li><strong>High-volume zones</strong> are balance areas — price often stalls and chops there.</li>
+        <li><strong>Low-volume zones</strong> are thin areas — price can move through them fast.</li>
+        <li><strong>POC (Point of Control):</strong> the single price with the most volume traded — often the most important level on the chart.</li>
+        <li>Breaking out of a high-volume zone into a low-volume zone often produces quick continuation, since there's little resting supply/demand to slow price down.</li>
+      </ul>
+    </section>
+
+    <section id="profile">
+      <div class="kicker">Section 6</div>
+      <h2>Auction Theory & Market Profile</h2>
+      <p class="source">Source: <em>Markets in Profile</em> (James Dalton) — the professional-grade framework behind everything above</p>
+
+      <h3>Core philosophy</h3>
+      <p>Markets are continuous, two-way auctions whose entire purpose is to find the price that generates the most volume ("fair value"). Price is the fast-moving variable that advertises opportunity; time regulates each opportunity; volume measures whether the market accepted or rejected it. Dalton's summary line: <em>"markets are rational, people are not."</em> The auction mechanism is efficient, but participants are irrational in predictable ways — overconfidence, herding — which is exactly what creates tradeable opportunity. Market-generated information (price, time, volume) is favored over news/fundamentals, since fundamentals only matter in the context the market gives them.</p>
+
+      <h3>Building blocks</h3>
+      <dl class="glossary" style="margin:0;">
+        <dt>TPO (Time-Price Opportunity)</dt><dd>The day is divided into time brackets (traditionally 30 min, lettered A, B, C…); each price that trades during a bracket gets that letter stamped next to it, building a rotated histogram over the session.</dd>
+        <dt>Value Area</dt><dd>The price range containing ~70% of the day's TPOs/volume — roughly one standard deviation around the busiest price.</dd>
+        <dt>Point of Control (POC)</dt><dd>The single price with the most volume — the best current approximation of fair value.</dd>
+        <dt>Initial Balance</dt><dd>The range set in the first hour of trading — the opening auction's first exploration, and a reference point for the rest of the session.</dd>
+        <dt>Range Extension</dt><dd>Any move beyond the Initial Balance — a direct read on the strength/conviction of buyers or sellers.</dd>
+        <dt>Excess</dt><dd>A sharp, low-volume spike at an extreme that gets instantly rejected — marks the end of one auction and the start of the opposite one.</dd>
+      </dl>
+
+      <h3>Day types</h3>
+      <ul>
+        <li><strong>Balanced / bracketing day:</strong> symmetric profile, price rotates around POC, value area stable — reversion-to-the-mean dominates. Dalton estimates markets spend <strong>75%+</strong> of their time bracketing.</li>
+        <li><strong>Trending day:</strong> asymmetric, elongated profile — range extension continues in one direction with volume, and the value area migrates persistently.</li>
+        <li><strong>The Four Opens</strong> (early read on conviction): <em>Open-Drive</em> (drives hard one way, no look-back — highest confidence), <em>Open-Test-Drive</em> (tests a level, fails, reverses hard the other way), <em>Open-Rejection-Reverse</em>, and <em>Open-Auction</em> (choppy, two-sided, no conviction).</li>
+      </ul>
+
+      <h3>Balance vs. imbalance — the core trading decision</h3>
+      <div class="card accent">
+        <ul style="margin:0;">
+          <li><strong>In balance:</strong> moves away from the mean tend to get "responded to" (bought at the low, sold at the high) and revert. Fade the extremes on low volume.</li>
+          <li><strong>Imbalance:</strong> new prices start attracting <em>more</em> volume instead of shutting it off — that's the market telling you a trend is developing. Go with it, don't fade it.</li>
+          <li><strong>Stop runs vs. real breakouts:</strong> balance-area extremes attract resting stops. If price pokes just beyond the extreme and volume dries up immediately, it's usually a stop run — expect a plunge back inside. If price holds beyond the extreme with volume following through, it's a genuine breakout.</li>
+        </ul>
+      </div>
+      <p>Trends end one of two ways: volume in the trend's direction quietly dries up, or an "excess" spike gets violently rejected. The classic transition combines both. Trend age is read by the spacing of balance areas — distant balance areas mean a young trend; clustering/overlapping balance areas mean an aging one.</p>
+
+      <h3>Practical rules of thumb</h3>
+      <ul>
+        <li>Know your own operating timeframe (scalper vs. day vs. swing vs. position) — fighting your own timeframe's normal behavior is a costly, common mistake.</li>
+        <li>Each morning ask: what was the market attempting to do yesterday, and how successful was that attempt? Check attempted direction, value-area placement vs. the prior day, profile shape, and volume.</li>
+        <li>Buying/selling <em>at or below value</em> (not chasing extremes) is where favorable risk/reward lives.</li>
+        <li>Rising price + rising volume = genuinely bullish. Rising price + falling volume = losing momentum, likely to revert. Falling price + rising volume = genuinely bearish. Falling price + falling volume = selling exhausted, often neutral-to-bullish.</li>
+        <li>Keep a written daily log (high, low, center, volume split, inventory too-long/too-short) — clear thinking degrades under stress, so write it down before you need it.</li>
+      </ul>
+    </section>
+
+    <section id="watchlist">
+      <div class="kicker">Section 7</div>
+      <h2>Sector Watchlist</h2>
+      <p class="source">Source: Discord notes</p>
+      <p>A sector watchlist lets you screen groups quickly to see where money is actually flowing, then focus your setups inside the strongest groups. Built and maintained on TradingView: <a href="https://www.tradingview.com/watchlists/320884764/" target="_blank">Sector Watchlist (TradingView)</a>.</p>
+      <h3>How to use it</h3>
+      <ol>
+        <li>Open the watchlist and flip through charts quickly.</li>
+        <li>Note which sectors are trending up and which are breaking down.</li>
+        <li>Prioritize trades that go with the strongest sectors — avoid longs in weak sectors and avoid shorts in strong sectors.</li>
+        <li>Once you've found a strong sector, pick the best-looking individual names inside it for entries.</li>
+      </ol>
+      <h3>Covered groups (from the linked list)</h3>
+      <div class="pill-row">
+        <div class="pill"><strong>Indices/Macro</strong> — DJI, IWM, QQQ, SPY, VIX</div>
+        <div class="pill"><strong>Mega-cap Tech</strong> — AMZN, GOOGL, META, NFLX, MSFT, TSLA</div>
+        <div class="pill"><strong>Energy</strong> — XLE, CVX, XOM, OXY</div>
+        <div class="pill"><strong>EV</strong> — LCID, LI, NIO, RIVN, XPEV</div>
+        <div class="pill"><strong>Crypto/Miners</strong> — WGMI, WULF, CIFR, HUT, CORZ, IREN, RIOT, MARA, BMNR, BTDR, COIN, CRCL</div>
+        <div class="pill"><strong>Financials</strong> — XLF, USB, GS, WFC, C, BAC, JPM</div>
+        <div class="pill"><strong>Fintech/Payments</strong> — AFRM, UPST, PYPL, XYZ, AXP, MA, V</div>
+        <div class="pill"><strong>Solar</strong> — TAN, NXT, FSLR, RUN, ARRY, ENPH, SEDG</div>
+        <div class="pill"><strong>Travel/Leisure</strong> — AAL, BA, DAL, LUV, UAL, NCLH, RCL, CCL, H, HLT, MAR</div>
+        <div class="pill"><strong>Industrials</strong> — XLI, CAT…</div>
+      </div>
+      <p class="source">List truncated in the original — open the TradingView link for the full, current set.</p>
+    </section>
+
+    <section id="breakouts">
+      <div class="kicker">Section 8</div>
+      <h2>The Breakout Checklist</h2>
+      <p class="source">Source: Discord notes</p>
+      <p>You want a breakout of a defined range or pattern — never a random move. Six checks, in order:</p>
+      <ol class="checklist">
+        <li><strong>Clean range or pattern.</strong> A tight base, wedge, flag, or sideways range with an obvious resistance level that's been tested multiple times.</li>
+        <li><strong>Volume contracts during the range.</strong> Compression + drying-up volume usually means selling pressure is fading and the stock is building energy.</li>
+        <li><strong>Breakout candle with volume expansion.</strong> Volume should surge on the break, ideally above the 20-day average — that's confirmation buyers actually showed up.</li>
+        <li><strong>Close above the level.</strong> A wick that pokes above resistance and fades back doesn't count — you want a close above it.</li>
+        <li><strong>Hold the breakout level.</strong> Best case it keeps pushing. If it pulls back, it should hold the breakout level as new support. A fast dump back into the range is usually a failed breakout.</li>
+        <li><strong>Have a clear plan.</strong> Know your invalidation and your profit areas before you enter — don't guess mid-trade.</li>
+      </ol>
+    </section>
+
+    <section id="psych1">
+      <div class="kicker">Section 9</div>
+      <h2>Psychology I — Trading in the Zone</h2>
+      <p class="source">Source: <em>Trading in the Zone</em> (Mark Douglas)</p>
+      <p>Douglas's central claim: trading success is a function of psychology, not analysis. Market analysis can find you an edge, but it can't make you consistent if your attitude is wrong — a trader with a winning mindset and no market knowledge will outperform a skilled analyst who trades scared. Most traders never take full responsibility for their results; they blame the market instead of examining their own beliefs, which keeps them stuck in a self-perpetuating cycle.</p>
+
+      <h3>The five fundamental truths</h3>
+      <div class="card accent">
+        <ol style="margin:0;">
+          <li>Anything can happen.</li>
+          <li>You don't need to know what's going to happen next in order to make money.</li>
+          <li>There is a random distribution between wins and losses for any given set of variables that define an edge.</li>
+          <li>An edge is nothing more than an indication of a higher probability of one thing happening over another.</li>
+          <li>Every moment in the market is unique.</li>
+        </ol>
+      </div>
+
+      <h3>Thinking in probabilities</h3>
+      <p>Douglas compares trading to a casino: the house doesn't predict any individual hand — it maintains a small statistical edge (e.g. ~4.5% in blackjack) and plays a large enough sample for that edge to play out reliably at the aggregate level, while any single hand stays genuinely random. Traders need to hold two things at once: <em>this specific trade's outcome is unknowable</em>, and <em>over a large series of trades using the same edge, the results become statistically reliable.</em> Practically: don't attach emotional weight to any one trade, don't need to be "right" on each one, execute your edge mechanically, and judge yourself over a series of trades — never trade by trade.</p>
+
+      <h3>Discipline & the trader's edge</h3>
+      <p>Consistency is a state of mind, not a technique — it shows up naturally once your beliefs are aligned; forcing discipline actually works against you. An edge is only ever a higher-probability indicator, never a guarantee. Douglas splits traders into three groups: consistent winners (~10%), consistent losers (~30–40%), and "boomers and busters" (~40–50%) who know how to make money but not keep it — usually from euphoria after wins (oversized positions, broken rules) or unconscious self-sabotage.</p>
+
+      <h3>Traps and how to break them</h3>
+      <ul>
+        <li><strong>Fear</strong> (of being wrong, losing, missing out, leaving money on the table) — Douglas attributes roughly 95% of trading errors to it; it narrows perception and causes you to block out information that contradicts your position.</li>
+        <li><strong>Blaming the market</strong> when a trade goes wrong, as if it "betrayed" you — rooted in old associations of pain coming from external forces.</li>
+        <li><strong>Revenge trading / need to be right</strong> — ego-driven, and it actively makes execution worse.</li>
+        <li><strong>Euphoria after a winning streak</strong> — leads to oversized bets and abandoned rules.</li>
+        <li><strong>Perceptual association</strong> — your mind automatically links new information with old painful experiences, so a recent loss irrationally colors how you see the very next, unrelated trade.</li>
+      </ul>
+      <p>The fix in all cases: fully accept the risk on every trade before you take it (define and accept every financial and emotional consequence up front), take complete responsibility for outcomes, and consciously reframe the beliefs that make the market feel threatening.</p>
+
+      <h3>Concrete practice</h3>
+      <ul>
+        <li>Predefine risk on every trade, and cut losses immediately once the market invalidates the setup.</li>
+        <li>Use systematic, rule-based profit-taking — not discretion.</li>
+        <li><strong>The 20-trades exercise:</strong> execute 20 trades in a row without deviating from your rules at all, to build real trust in your system and break emotional reactivity.</li>
+        <li>Treat every trade as one instance in a large statistical sample, not a must-win event.</li>
+      </ul>
+      <p class="source">Douglas's shorthand for peak performance: "the Zone" is the mental state where you and the market feel synchronized — reached by clearing fear and fully accepting uncertainty, not by predicting outcomes.</p>
+    </section>
+
+    <section id="psych2">
+      <div class="kicker">Section 10</div>
+      <h2>Psychology II — The Mental Game</h2>
+      <p class="source">Source: <em>The Mental Game of Trading</em> (Jared Tendler, M.S.) — a systematic, diagnostic companion to Douglas's mindset work</p>
+      <p>Where <em>Trading in the Zone</em> gives you the philosophy, Tendler (a performance coach for traders, poker players, and pro athletes) gives you a repeatable diagnostic system for actually fixing specific recurring mistakes — greed, fear, tilt, overconfidence/underconfidence, and lack of discipline each get their own chapter and repair process.</p>
+
+      <h3>A-game / B-game / C-game (the "Inchworm")</h3>
+      <p>Your performance sits on a range: A-game is your best play, C-game is your worst (the errors triggered by emotion). The goal isn't to eliminate the C-game — it's to narrow the whole range and shift it forward, i.e. raise your worst-case floor rather than only chasing peak performance.</p>
+
+      <h3>Mental Hand History — the core self-diagnosis tool</h3>
+      <div class="card green">
+        <ol style="margin:0;">
+          <li>What's the problem?</li>
+          <li>Why does the problem exist?</li>
+          <li>What is flawed in your thinking?</li>
+          <li>What's the correction?</li>
+          <li>What logic confirms that correction?</li>
+        </ol>
+      </div>
+      <p>Run any recurring mistake through these five questions to find its actual root cause — not just its symptom.</p>
+
+      <h3>The Real-Time Strategy — correcting a problem in the moment</h3>
+      <div class="card accent">
+        <ol style="margin:0;">
+          <li><strong>Recognize</strong> the problem has been triggered (using your own pattern map).</li>
+          <li><strong>Disrupt</strong> the momentum — diaphragmatic breathing, writing, standing/walking, or talking to someone.</li>
+          <li><strong>Inject Logic</strong> — a short, pre-rehearsed, personally-worded statement (built from your Mental Hand History) that directly counters the specific flaw.</li>
+          <li><strong>Use a Strategic Reminder</strong> — a written list of common mistakes, decision steps, or factors you tend to miss, to protect execution once you've regained control.</li>
+        </ol>
+      </div>
+      <p>Improve this like a physical skill: push yourself to hold discipline just 5–10 minutes longer each time, rather than expecting instant mastery ("rinse and repeat"). The scientific basis Tendler cites is the Yerkes-Dodson law: performance rises with emotional arousal only up to a threshold, then collapses as higher brain function shuts down — which is why you can "know the right answer" and still be unable to access it under stress.</p>
+
+      <h3>Routine</h3>
+      <ul>
+        <li><strong>Warmup</strong> (3–5 min pre-market): review your pattern maps, Mental Hand History notes, and Injecting Logic statements — mental rehearsal of catching your own pattern before it happens.</li>
+        <li><strong>Cooldown</strong> (5–15 min post-session): journal while the day is fresh (within 30 minutes), calibrated to how emotional the session was.</li>
+        <li><strong>Evaluate progress by behavior, not feeling:</strong> you may still feel fear even while genuinely improving — look for reduced hesitation, faster recovery, a more stable B-game, and eventually a smaller, different C-game.</li>
+      </ul>
+
+      <h3>Other useful pieces</h3>
+      <ul>
+        <li><strong>Focus = Attention × Concentration.</strong> Attention is direction (goal-driven); concentration is duration (an endurance skill) — build it like a workout, increasing focused time ~10%/week with a deload week every 4–6 weeks.</li>
+        <li><strong>Burnout & "bloated brain":</strong> know your personal early-warning signs and rest proactively; too much data consumption without digestion breaks degrades decisions and bleeds into sleep/family time — fix with scheduled breaks and brain-dump journaling.</li>
+        <li><strong>When life bleeds into trading:</strong> write out personal distractions for up to 20 minutes about an hour before the session, then mentally seal them off until the session ends (use "not now" as an Injecting Logic phrase if they resurface).</li>
+        <li>Free companion worksheets (pattern-mapping, A-to-C Game Analysis, Mental Hand History) are available at jaredtendler.com.</li>
+      </ul>
+    </section>
+
+    <section id="glossary">
+      <div class="kicker">Section 11</div>
+      <h2>Glossary</h2>
+      <p class="source">Source: Discord notes</p>
+      <dl class="glossary">
+        <dt>Setup</dt><dd>The pattern you're waiting for.</dd>
+        <dt>Entry</dt><dd>Where you buy or sell.</dd>
+        <dt>Trigger</dt><dd>The exact signal to enter — e.g. a break and close over a level.</dd>
+        <dt>Support / Resistance</dt><dd>Support is where price tends to bounce; resistance is where it tends to reject.</dd>
+        <dt>Range</dt><dd>Price moving sideways between support and resistance.</dd>
+        <dt>Breakout / Breakdown</dt><dd>A move above resistance out of a range or pattern (breakout) or below support (breakdown).</dd>
+        <dt>Retest</dt><dd>Price comes back to the breakout level to see if it holds.</dd>
+        <dt>Confirmation</dt><dd>Extra proof the move is real — usually volume expanding and the level holding.</dd>
+        <dt>Fakeout</dt><dd>Breaks a level, then snaps back into the range.</dd>
+        <dt>Stop / Invalidation</dt><dd>Stop is where you exit if wrong; invalidation is the level that proves the setup failed.</dd>
+        <dt>Target / Trim</dt><dd>Target is where you plan to take profit; trim means selling part of the position to lock in gains and reduce risk.</dd>
+        <dt>Chop</dt><dd>Messy sideways action with lots of back-and-forth.</dd>
+      </dl>
+    </section>
+
+    <section id="sources">
+      <div class="kicker">Section 12</div>
+      <h2>Sources</h2>
+      <ul>
+        <li>Discord trading-education notes (candlesticks, chart patterns, price action, EMAs, volume, VRVP, sector watchlist, breakout checklist, terminology)</li>
+        <li><em>Candlesticks — The Basics</em> (PDF)</li>
+        <li><em>The Ultimate Guide to Price Action Trading</em> — Rayner Teo (PDF)</li>
+        <li><em>Markets in Profile</em> — James Dalton (PDF)</li>
+        <li><em>Trading in the Zone</em> — Mark Douglas (PDF)</li>
+        <li><em>The Mental Game of Trading</em> — Jared Tendler, M.S. (PDF)</li>
+      </ul>
+    </section>
+
+    <footer>
+      Built as a consolidated reference from your uploaded materials. Not financial advice — use it to study your own process, not as a signal service.
+    </footer>
+  </main>
+</div>
+</body>
+</html>
